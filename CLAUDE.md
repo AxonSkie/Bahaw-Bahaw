@@ -77,6 +77,18 @@ These rules are initial design concepts. Do not assume every rule is finalized. 
   - Jumping.
   - Sprinting.
   - Collision with the environment.
-- Next milestone: Phase 2.2 – Planning.
+- Phase 2.2 – Planning: COMPLETE. Approved implementation order:
+  - Phase 2.3 – Player Foundation (input and movement split, movement config, player state, reset, local/remote modes, physics layers).
+  - Phase 2.4 – Game Scene, Spawn and Respawn.
+  - Phase 2.5 – Settings and Pause Menu.
+  - Phase 2.6 – Interaction System.
+  - Phase 2.7 – Placeholder Player Body and Animation.
+- Approved Phase 2.2 decisions:
+  1. Character body: placeholder built only from Godot primitives. No Blender and no downloaded or third-party character assets yet. Keep the model modular so a proper rigged model can replace it later.
+  2. Movement settings: player preferences are mouse sensitivity, invert Y, field of view, and hold/toggle sprint. Movement speeds are game rules controlled by the game, not player-adjustable preferences.
+  3. project.godot: changes are approved milestone by milestone. Explain the changes and show the proposed diff, then apply them only after approval.
+  4. Automated tests: lightweight headless tests live in `tests/` and use built-in Godot functionality only. No testing plugins.
+  5. Git: work on the `Developer` branch. Before committing, verify the branch and show `git status` and the exact files and changes. Commit or push only after explicit approval.
+- Next milestone: Phase 2.3 – Player Foundation.
 
-Do not implement Phase 2.2 yet.
+Do not implement Phase 2.3 yet.
