@@ -89,6 +89,13 @@ These rules are initial design concepts. Do not assume every rule is finalized. 
   3. project.godot: changes are approved milestone by milestone. Explain the changes and show the proposed diff, then apply them only after approval.
   4. Automated tests: lightweight headless tests live in `tests/` and use built-in Godot functionality only. No testing plugins.
   5. Git: work on the `Developer` branch. Before committing, verify the branch and show `git status` and the exact files and changes. Commit or push only after explicit approval.
-- Next milestone: Phase 2.3 – Player Foundation.
+- Phase 2.3 – Player Foundation: COMPLETE. Implemented and tested:
+  - Input collection (`PlayerInput`, `PlayerInputState`) separated from the movement simulation (`PlayerController.simulate()`).
+  - Movement rules in `MovementConfig` (`resources/player/default_movement.tres`); Phase 2.1 movement feel unchanged.
+  - Local and remote player modes (`setup_local()`, `setup_remote()`, `set_input_state()`).
+  - Movement-state signals (`jumped`, `landed`, `sprint_changed`) and `reset_to()`.
+  - Named physics layers: 1 world, 2 players, 3 interactables, 4 triggers.
+  - Headless tests in `tests/`; run with `godot --headless --fixed-fps 60 --path . --script res://tests/run_tests.gd`.
+- Next milestone: Phase 2.4 – Game Scene, Spawn and Respawn.
 
-Do not implement Phase 2.3 yet.
+Do not implement Phase 2.4 yet.
