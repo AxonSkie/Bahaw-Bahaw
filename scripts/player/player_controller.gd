@@ -14,6 +14,7 @@ extends CharacterBody3D
 ##   REMOTE  input comes from set_input_state() (tests now; the network and
 ##           scripted dummies later). The keyboard, mouse and view are left alone.
 ## Because the body only turns around Y, movement always stays level.
+## Players are created and placed by PlayerSpawner, never by hand.
 ## Gameplay rules (tagging, prisoners, bases) belong in separate systems.
 
 ## A jump started this physics step.
@@ -32,6 +33,11 @@ const DEFAULT_MOVEMENT: MovementConfig = preload("res://resources/player/default
 ## Who controls this player. Applied when the player enters the scene tree;
 ## change it later with setup_local() or setup_remote().
 @export var control_mode: ControlMode = ControlMode.LOCAL
+
+## Identity, set by PlayerSpawner before the player enters the scene tree.
+## Movement never reads these; gameplay systems (teams, tagging) will.
+var player_id: int = 0
+var team: Teams.Id = Teams.Id.NONE
 
 var _remote_input := PlayerInputState.new()
 var _was_on_floor: bool = true

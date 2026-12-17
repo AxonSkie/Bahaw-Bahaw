@@ -2,6 +2,8 @@ extends "res://tests/test_case.gd"
 ## Phase 2.1 regression: the 52 first-person prototype checks, run against the
 ## real main scene with simulated key presses. Expected values are the Phase 2.1
 ## numbers, so any change to movement feel or controls fails here.
+## Since Phase 2.4 the main scene is the game scene, and the player is the
+## local player its spawner creates at the old start position.
 
 const WALK_SPEED := 5.0
 const SPRINT_SPEED := 8.0
@@ -17,7 +19,7 @@ const BINDINGS := {
 	"sprint": [KEY_SHIFT],
 }
 
-var _map: Node
+var _game: Game
 var _player: PlayerController
 var _head: Node3D
 
@@ -26,13 +28,13 @@ func run() -> void:
 	_check_input_map()
 
 	var main_path: String = ProjectSettings.get_setting("application/run/main_scene", "")
-	check(main_path == "res://scenes/maps/test_map.tscn", "main scene is test_map.tscn (got '%s')" % main_path)
+	check(main_path == "res://scenes/main/game.tscn", "main scene is game.tscn (got '%s')" % main_path)
 	var packed := load(main_path) as PackedScene
 	check(packed != null, "main scene loads as PackedScene")
 	if packed == null:
 		return
-	_map = packed.instantiate()
-	get_tree().root.add_child(_map)
+	_game = packed.instantiate() as Game
+	get_tree().root.add_child(_game)
 	await get_tree().process_frame
 
 	_check_player_hierarchy()
@@ -44,7 +46,7 @@ func run() -> void:
 	await _check_turned_movement()
 
 	release_player_actions()
-	_map.queue_free()
+	_game.queue_free()
 
 
 func _check_input_map() -> void:
@@ -61,7 +63,7 @@ func _check_input_map() -> void:
 
 
 func _check_player_hierarchy() -> void:
-	_player = _map.get_node_or_null("Player") as PlayerController
+	_player = _game.get_local_player()
 	check(_player is CharacterBody3D, "Player is a CharacterBody3D")
 	check(_player.get_script() != null and _player.get_script().get_global_name() == &"PlayerController",
 			"Player uses PlayerController script")
@@ -73,11 +75,11 @@ func _check_player_hierarchy() -> void:
 
 
 func _check_hud() -> void:
-	var hud := _map.get_node_or_null("HUD")
+	var hud := _game.get_node_or_null("HUD")
 	check(hud is CanvasLayer, "HUD is a CanvasLayer")
 	check(hud.get_node_or_null("Crosshair") is Control, "HUD/Crosshair exists")
 	var crosshair := hud.get_node("Crosshair") as Control
-	var centre := Vector2(_map.get_viewport().get_visible_rect().size) * 0.5
+	var centre := Vector2(_game.get_viewport().get_visible_rect().size) * 0.5
 	check(crosshair.get_global_rect().position.is_equal_approx(centre),
 			"crosshair origin is at screen centre %s (got %s)" % [centre, crosshair.get_global_rect().position])
 	check(crosshair.mouse_filter == Control.MOUSE_FILTER_IGNORE, "crosshair ignores mouse input")

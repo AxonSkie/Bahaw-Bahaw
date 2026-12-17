@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/maps/test_map.tscn" id="2_map"]
+[ext_resource type="Script" path="res://scripts/game/player_spawner.gd" id="3_spawner"]
+[ext_resource type="Script" path="res://scripts/game/mouse_capture.gd" id="4_mouse"]
+[ext_resource type="Script" path="res://scripts/debug/debug_respawn.gd" id="5_debug"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="PlayerSpawner" type="Node" parent="." node_paths=PackedStringArray("players_root")]
+script = ExtResource("3_spawner")
+players_root = NodePath("../Players")
+
+[node name="MouseCapture" type="Node" parent="."]
+script = ExtResource("4_mouse")
+
+[node name="DebugRespawn" type="Node" parent="."]
+script = ExtResource("5_debug")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

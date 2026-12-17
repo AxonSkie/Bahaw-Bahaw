@@ -96,6 +96,14 @@ These rules are initial design concepts. Do not assume every rule is finalized. 
   - Movement-state signals (`jumped`, `landed`, `sprint_changed`) and `reset_to()`.
   - Named physics layers: 1 world, 2 players, 3 interactables, 4 triggers.
   - Headless tests in `tests/`; run with `godot --headless --fixed-fps 60 --path . --script res://tests/run_tests.gd`.
-- Next milestone: Phase 2.4 – Game Scene, Spawn and Respawn.
+- Phase 2.4 – Game Scene, Spawn and Respawn: COMPLETE. Implemented and tested:
+  - Game scene (`scenes/main/game.tscn`, `scripts/game/game.gd`) is now the main scene; it owns the map, players and HUD.
+  - `scenes/maps/test_map.tscn` is a map-only scene with team spawn points and a kill zone.
+  - `SpawnPoint` markers with placeholder teams A and B (`Teams`).
+  - `PlayerSpawner` creates, places and respawns every player. It refuses invalid or duplicate IDs, a second local player, and spawns without a free spawn point, and never places players overlapping.
+  - `KillZone` below the map; players who fall respawn instantly through `reset_to()`, reusing the same node.
+  - Mouse capture moved from `PlayerInput` to the game scene (`MouseCapture`).
+  - Development-only F9 respawn key (`DebugRespawn`), active in debug builds only.
+- Next milestone: Phase 2.5 – Settings and Pause Menu.
 
-Do not implement Phase 2.4 yet.
+Do not implement Phase 2.5 yet.

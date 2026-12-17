@@ -6,6 +6,8 @@ extends Node
 ##
 ## Mouse look updates the view on every mouse event, at full frame rate, and
 ## keeps the absolute angles that the next sample() hands to the simulation.
+## Mouse motion is read only while the mouse is captured. This node never
+## captures or releases the mouse: the game scene's MouseCapture decides that.
 
 ## Emitted on every mouse-look change, so the view turns without waiting
 ## for the next physics step.
@@ -29,13 +31,10 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 
 
-## Turns local input on or off. Turning it off never touches the mouse,
-## because another, local player may own the mouse.
+## Turns local input on or off. It does not capture or release the mouse.
 func set_active(active: bool) -> void:
 	_active = active
 	set_process_unhandled_input(active)
-	if active:
-		_capture_mouse()
 
 
 func is_active() -> bool:
@@ -77,33 +76,8 @@ func sync_look(yaw: float, pitch: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		_release_mouse()
-		get_viewport().set_input_as_handled()
-		return
-
-	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT \
-			and not _is_mouse_captured():
-		_capture_mouse()
-		get_viewport().set_input_as_handled()
-		return
-
 	var motion := event as InputEventMouseMotion
-	if motion != null and _is_mouse_captured():
+	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		# screen_relative ignores the window stretch scale, so sensitivity
 		# feels the same at every window size and resolution.
 		add_look_delta(motion.screen_relative)
-
-
-# Mouse capture lives here until Phase 2.4 moves it to the game scene.
-func _capture_mouse() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-func _release_mouse() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-
-func _is_mouse_captured() -> bool:
-	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
