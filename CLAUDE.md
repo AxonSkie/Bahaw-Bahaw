@@ -68,8 +68,15 @@ These rules are initial design concepts. Do not assume every rule is finalized. 
 
 ## 8. Current Development Milestone
 
-We are currently at Phase 1: Development Environment Setup.
+- Phase 1 – Development Environment Setup: COMPLETE.
+- Phase 2.1 – First-Person Prototype: COMPLETE. Implemented and tested:
+  - Player controller (`scenes/player/player.tscn`, `scripts/player/player_controller.gd`).
+  - Test map (`scenes/maps/test_map.tscn`), set as the main scene.
+  - HUD with a centered crosshair (`scenes/ui/hud.tscn`, `scripts/ui/hud.gd`, `scripts/ui/crosshair.gd`).
+  - Movement with smooth acceleration and deceleration.
+  - Jumping.
+  - Sprinting.
+  - Collision with the environment.
+- Next milestone: Phase 2.2 – Planning.
 
-The next milestone is Phase 2: First-Person Prototype.
-
-Do not implement Phase 2 yet.
+Do not implement Phase 2.2 yet.
